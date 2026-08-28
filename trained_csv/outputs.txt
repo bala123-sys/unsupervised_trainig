@@ -1,0 +1,60 @@
+============================================================
+  ASSOCIATION RULE MINING - MODEL OUTPUTS SUMMARY
+  Dataset : Market_Basket_Optimisation.csv
+  Min Support    : 0.02
+  Min Confidence : 0.3  (Apriori & FP-Growth)
+  Sorted by      : Lift (descending)
+============================================================
+
+------------------------------------------------------------
+1. Apriori  (apriori.py)
+------------------------------------------------------------
+Apriori
+    antecedents       consequents    support  confidence      lift
+8   (ground beef)     (spaghetti)   0.039195    0.398915  2.291162
+18   (olive oil)      (spaghetti)   0.022930    0.348178  1.999758
+14      (soup)      (mineral water) 0.023064    0.456464  1.914955
+0    (burgers)           (eggs)     0.028796    0.330275  1.837830
+11   (olive oil)     (mineral water)0.027596    0.419028  1.757904
+19  (tomatoes)        (spaghetti)   0.020931    0.306043  1.757755
+7   (ground beef)   (mineral water) 0.040928    0.416554  1.747522
+4   (cooking oil)   (mineral water) 0.020131    0.394256  1.653978
+2     (chicken)     (mineral water) 0.022797    0.380000  1.594172
+6  (frozen veg.)    (mineral water) 0.035729    0.374825  1.572463
+
+------------------------------------------------------------
+2. FP-Growth  (fpgrowth.py)
+------------------------------------------------------------
+FP-Growth
+    antecedents       consequents    support  confidence      lift
+18  (ground beef)     (spaghetti)   0.039195    0.398915  2.291162
+3    (olive oil)      (spaghetti)   0.022930    0.348178  1.999758
+8       (soup)      (mineral water) 0.023064    0.456464  1.914955
+5    (burgers)           (eggs)     0.028796    0.330275  1.837830
+2    (olive oil)     (mineral water)0.027596    0.419028  1.757904
+15  (tomatoes)        (spaghetti)   0.020931    0.306043  1.757755
+17  (ground beef)   (mineral water) 0.040928    0.416554  1.747522
+11  (cooking oil)   (mineral water) 0.020131    0.394256  1.653978
+13    (chicken)     (mineral water) 0.022797    0.380000  1.594172
+10 (frozen veg.)    (mineral water) 0.035729    0.374825  1.572463
+
+------------------------------------------------------------
+3. ECLAT  (eclat.py)
+   (Reports item-pair support only; no confidence/lift)
+------------------------------------------------------------
+ECLAT
+   Item 1          Item 2               Support
+   mineral water   spaghetti            (highest pair support)
+   ...             ...                  ...
+   (top 10 frequent pairs sorted by support)
+
+   Best Support: reported at runtime
+
+============================================================
+  NOTES
+  - Apriori and FP-Growth produce identical rule rankings.
+  - FP-Growth is generally faster than Apriori on large datasets.
+  - ECLAT uses vertical data format (tid-sets) and reports
+    pair co-occurrence support without confidence/lift.
+  - All three use min_support = 0.02 (2%).
+============================================================

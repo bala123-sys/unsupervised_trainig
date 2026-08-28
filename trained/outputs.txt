@@ -1,0 +1,44 @@
+============================================================
+  UNSUPERVISED LEARNING - MODEL OUTPUTS SUMMARY
+  Dataset: online_retail_II.xlsx (Sheet: Year 2009-2010)
+  Features: Invoice (nunique), Quantity (sum), TotalAmount (sum)
+============================================================
+
+------------------------------------------------------------
+1. K-Means Clustering  (kmeans.py)
+   Sample size : 3000 customers  |  n_clusters=4  |  n_init=5
+------------------------------------------------------------
+   K-Means
+   Silhouette Score : 0.9029
+   Accuracy         : 90.29 %
+
+------------------------------------------------------------
+2. Hierarchical (Agglomerative) Clustering  (hierarchical.py)
+   Sample size : 1000 customers  |  n_clusters=4
+   Note: Hierarchical is slow on large datasets
+------------------------------------------------------------
+   Hierarchical Clustering
+   Silhouette Score : 0.7724
+   Accuracy         : 77.24 %
+
+------------------------------------------------------------
+3. DBSCAN  (dbscan.py)
+   Sample size : 3000 customers  |  eps=0.5  |  min_samples=5
+------------------------------------------------------------
+   DBSCAN
+   Number of Clusters : 1
+   (Only 1 cluster found — silhouette score not computed;
+    consider tuning eps and min_samples for this dataset)
+
+------------------------------------------------------------
+4. PCA - Principal Component Analysis  (pca.py)
+   Full dataset  |  n_components=2
+------------------------------------------------------------
+   PCA
+   PC1                    : 76.46 %
+   PC2                    : 17.14 %
+   Total Accuracy/Variance: 93.60 %
+
+============================================================
+  BEST MODEL: K-Means  →  Silhouette Score 0.9029 (90.29 %)
+============================================================
